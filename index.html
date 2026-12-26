@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduHub — HSC Practice Portal</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --dark: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Views Control */
+    .view { display: none; width: 100%; }
+    .view.active { display: block; animation: fadeIn 0.35s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 1. Login Page */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    }
+    .login-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 400px;
+      padding: 32px 24px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .login-card h1 { margin: 0 0 8px; font-size: 1.6rem; color: var(--primary-dark); }
+    .login-card p { margin: 0 0 24px; color: var(--muted); font-size: 0.95rem; }
+    .input-group { text-align: left; margin-bottom: 16px; }
+    .input-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .input-group input:focus { border-color: var(--primary); }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-full { width: 100%; }
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+    .btn-outline:hover { background: #e2e8f0; }
+
+    /* 2. Welcome Screen */
+    .welcome-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      color: #fff;
+    }
+    .welcome-wrapper h1 { font-size: 2.2rem; margin: 0 0 12px; }
+    .dev-badge {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    /* App Shell (Header + Main + Footer) */
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header .brand { font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+    header .user-area { font-size: 0.9rem; display: flex; align-items: center; gap: 12px; }
+
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+      width: 100%;
+    }
+
+    .breadcrumb {
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .breadcrumb button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+    .card.static { cursor: default; transform: none; }
+    .card h3 { margin: 0 0 8px; font-size: 1.15rem; color: var(--primary-dark); }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Practice Box */
+    .phrase-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+    .chip {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    ol { padding-left: 20px; line-height: 1.8; }
+    .answer-box {
+      display: none;
+      margin-top: 14px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .answer-box.show { display: block; }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 20px 14px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer strong { color: var(--dark); }
+
+    @media print {
+      header, .breadcrumb, .print-hide, footer { display: none !important; }
+      .answer-box { display: block !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. LOGIN PAGE ================= -->
+  <section id="view-login" class="view active">
+    <div class="login-wrapper">
+      <div class="login-card">
+        <h1>EduHub Login</h1>
+        <p>প্র্যাকটিস শুরু করতে আপনার নাম ও পাসওয়ার্ড দিন</p>
+        <form id="login-form">
+          <div class="input-group">
+            <label for="username">Your Name</label>
+            <input type="text" id="username" placeholder="আপনার নাম লিখুন" required />
+          </div>
+          <div class="input-group">
+            <label for="password">Password (যেকোনো ৪+ অক্ষর)</label>
+            <input type="password" id="password" placeholder="••••••" minlength="4" required />
+          </div>
+          <button type="submit" class="btn btn-full">Login &amp; Enter</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. WELCOME SCREEN ================= -->
+  <section id="view-welcome" class="view">
+    <div class="welcome-wrapper">
+      <h1 id="welcome-text">Welcome!</h1>
+      <p style="max-width: 520px; opacity: 0.9; margin: 0 0 20px;">
+        আমাদের এডুকেশন পোর্টালে আপনাকে স্বাগতম। এখানে আপনি HSC ও SSC-এর বোর্ড প্রশ্ন ও গ্রামার সহজেই প্র্যাকটিস করতে পারবেন।
+      </p>
+      <div class="dev-badge">
+        Presented by <strong>Your Team Name</strong> • Developed by <strong>Your Name</strong>
+      </div>
+      <button class="btn" style="background:#fff; color:#0f172a;" onclick="goTo('view-home')">
+        Go to Home Page →
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APP (HEADER + PAGES + FOOTER) ================= -->
+  <div id="app-shell" style="display:none; flex-direction:column; min-height:100vh;">
+    <header>
+      <div class="brand" onclick="goTo('view-home')">EduHub Practice</div>
+      <div class="user-area">
+        <span id="header-user">Student</span>
+        <button class="btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 3. HOME PAGE -->
+      <section id="view-home" class="view">
+        <h2>Home Page — শ্রেণি নির্বাচন করুন</h2>
+        <div class="grid">
+          <div class="card" onclick="goTo('view-hsc-subjects')">
+            <h3>🎓 HSC</h3>
+            <p>একাদশ ও দ্বাদশ শ্রেণির বোর্ড প্রশ্ন ও প্র্যাকটিস।</p>
+          </div>
+          <div class="card" onclick="alert('SSC সেকশন খুব শীঘ্রই যুক্ত করা হবে!')">
+            <h3>📘 SSC</h3>
+            <p>নবম ও দশম শ্রেণির নোটস ও মডেল টেস্ট (Coming Soon)।</p>
+          </div>
+          <div class="card" onclick="alert('ICT Tools সেকশন খুব শীঘ্রই যুক্ত করা হবে!')">
+            <h3>💻 ICT &amp; Tools</h3>
+            <p>নাম্বার সিস্টেম কনভার্টার ও ক্যালকুলেটর।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HSC SUBJECTS -->
+      <section id="view-hsc-subjects" class="view">
+        <div class="breadcrumb">
+          <button onclick="goTo('view-home')">Home</button> / <span>HSC</span>
+        </div>
+        <h2>HSC — বিষয় নির্বাচন করুন</h2>
+        <div class="grid">
+          <div class="card" onclick="goTo('view-hsc-english')">
+            <h3>📖 English (2nd Paper)</h3>
+            <p>Special Uses of Phrases &amp; Words, Changing Sentences, Right Form of Verbs।</p>
+          </div>
+          <div class="card" onclick="alert('Bangla সেকশন খুব শীঘ্রই আসছে!')">
+            <h3>📝 Bangla</h3>
+            <p>ব্যাকরণ ও নির্মিতি অংশ (Coming Soon)।</p>
+          </div>
+          <div class="card" onclick="alert('ICT সেকশন খুব শীঘ্রই আসছে!')">
+            <h3>⚡ ICT</h3>
+            <p>তথ্য ও যোগাযোগ প্রযুক্তি (Coming Soon)।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HSC ENGLISH TOPICS -->
+      <section id="view-hsc-english" class="view">
+        <div class="breadcrumb">
+          <button onclick="goTo('view-home')">Home</button> /
+          <button onclick="goTo('view-hsc-subjects')">HSC</button> /
+          <span>English</span>
+        </div>
+        <h2>English Grammar Topics</h2>
+        <div class="grid">
+          <div class="card" onclick="goTo('view-phrases')">
+            <h3>1. Special Uses of Phrases &amp; Words</h3>
+            <p>ঢাকা বোর্ড ২০১৯, কুমিল্লা বোর্ড ২০১৯ এবং উত্তরসহ প্র্যাকটিস।</p>
+          </div>
+          <div class="card" onclick="goTo('view-changing')">
+            <h3>2. Changing Sentences</h3>
+            <p>Transformation of Sentences (Simple, Complex, Compound, Voice, Degree)।</p>
+          </div>
+          <div class="card" onclick="goTo('view-verbs')">
+            <h3>3. Right Form of Verbs</h3>
+            <p>Tense ও Subject-Verb Agreement অনুযায়ী শূন্যস্থান পূরণ।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6A. PHRASES & WORDS PRACTICE -->
+      <section id="view-phrases" class="view">
+        <div class="breadcrumb">
+          <button onclick="goTo('view-home')">Home</button> /
+          <button onclick="goTo('view-hsc-subjects')">HSC</button> /
+          <button onclick="goTo('view-hsc-english')">English</button> /
+          <span>Phrases &amp; Words</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 style="margin:0;">Special Uses of Phrases &amp; Words</h2>
+          <button class="btn print-hide" onclick="window.print()">Print / Save PDF</button>
+        </div>
+
+        <div class="card static" style="margin-top:16px;">
+          <h3>1. Dhaka Board – 2019</h3>
+          <div class="phrase-box">
+            <span class="chip">would you mind</span>
+            <span class="chip">there</span>
+            <span class="chip">as soon as</span>
+            <span class="chip">was born</span>
+            <span class="chip">it is high time</span>
+            <span class="chip">as if</span>
+            <span class="chip">would rather</span>
+            <span class="chip">unless</span>
+            <span class="chip">what does... look like</span>
+            <span class="chip">have to</span>
+          </div>
+          <ol type="a">
+            <li>Your enemies are looking for you. ______ you left this place.</li>
+            <li>It is raining heavily. ______ closing the window?</li>
+            <li>Rifat often behaves ______ he were a prince. It becomes very difficult for me to tolerate him.</li>
+            <li>Humayun Ahmed was a teacher, author, dramatist and filmmaker. He ______ on 13 November 1948.</li>
+            <li>______ you work hard, you will not make a good result.</li>
+            <li>I ______ resign my job than tolerate injustice.</li>
+            <li>Son: ______ a satellite ______? Father: I have heard of it...</li>
+            <li>We informed the police ______ the incident took place.</li>
+            <li>Our society is full of bad persons. We ______ remain aware of them.</li>
+            <li>______ is a hue and cry on the road. Something must have happened.</li>
+          </ol>
+          <button class="btn-outline print-hide" onclick="toggleAnswer(this)">Show Answers</button>
+          <div class="answer-box">
+            <strong>Answers:</strong> (a) It is high time (b) Would you mind (c) as if (d) was born (e) Unless (f) would rather (g) What does... look like (h) as soon as (i) have to (j) There
+          </div>
+        </div>
+      </section>
+
+      <!-- 6B. CHANGING SENTENCES -->
+      <section id="view-changing" class="view">
+        <div class="breadcrumb">
+          <button onclick="goTo('view-home')">Home</button> /
+          <button onclick="goTo('view-hsc-subjects')">HSC</button> /
+          <button onclick="goTo('view-hsc-english')">English</button> /
+          <span>Changing Sentences</span>
+        </div>
+        <h2>Changing Sentences — Practice</h2>
+        <div class="card static" style="margin-top:16px;">
+          <p>এখানে আপনি আপনার পছন্দের বোর্ড প্রশ্নগুলো যোগ করতে পারবেন। উদাহরণ:</p>
+          <ol type="a">
+            <li>He is too weak to walk. (Make it Complex)</li>
+            <li>Reading books is a good habit. (Make it Interrogative)</li>
+          </ol>
+          <button class="btn-outline" onclick="toggleAnswer(this)">Show Answers</button>
+          <div class="answer-box">
+            <strong>Answers:</strong> (a) He is so weak that he cannot walk. (b) Isn't reading books a good habit?
+          </div>
+        </div>
+      </section>
+
+      <!-- 6C. RIGHT FORM OF VERBS -->
+      <section id="view-verbs" class="view">
+        <div class="breadcrumb">
+          <button onclick="goTo('view-home')">Home</button> /
+          <button onclick="goTo('view-hsc-subjects')">HSC</button> /
+          <button onclick="goTo('view-hsc-english')">English</button> /
+          <span>Right Form of Verbs</span>
+        </div>
+        <h2>Right Form of Verbs — Practice</h2>
+        <div class="card static" style="margin-top:16px;">
+          <p>এখানে আরও প্রশ্ন যুক্ত করা যাবে। উদাহরণ:</p>
+          <ol type="a">
+            <li>Cricket (be) ______ a very popular game in Bangladesh.</li>
+            <li>She (read) ______ a book since morning.</li>
+          </ol>
+          <button class="btn-outline" onclick="toggleAnswer(this)">Show Answers</button>
+          <div class="answer-box">
+            <strong>Answers:</strong> (a) is (b) has been reading
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Presented by <strong>Ghost Mr R Official </strong> | Developed by <strong>RAFSAN</strong>
+    </footer>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const appShell = document.getElementById('app-shell');
+
+    // Login Handler
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('username').value.trim();
+      if (!name) return;
+
+      document.getElementById('welcome-text').textContent = `Welcome, ${name}!`;
+      document.getElementById('header-user').textContent = `Hi, ${name}`;
+
+      document.getElementById('view-login').classList.remove('active');
+      document.getElementById('view-welcome').classList.add('active');
+    });
+
+    // Navigation Function
+    function goTo(viewId) {
+      // Hide login and welcome
+      document.getElementById('view-login').classList.remove('active');
+      document.getElementById('view-welcome').classList.remove('active');
+      // Show main app shell
+      appShell.style.display = 'flex';
+      // Hide all inner views
+      document.querySelectorAll('#app-shell .view').forEach(v => v.classList.remove('active'));
+      // Show target view
+      document.getElementById(viewId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Logout
+    function logout() {
+      appShell.style.display = 'none';
+      document.getElementById('view-welcome').classList.remove('active');
+      document.getElementById('view-login').classList.add('active');
+      loginForm.reset();
+    }
+
+    // Show / Hide Answer Toggle
+    function toggleAnswer(btn) {
+      const box = btn.nextElementSibling;
+      box.classList.toggle('show');
+      btn.textContent = box.classList.contains('show') ? 'Hide Answers' : 'Show Answers';
+    }
+  </script>
+</body>
+</html>
