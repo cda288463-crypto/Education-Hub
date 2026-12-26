@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -68,13 +68,13 @@
       border-radius: 16px;
       padding: 6px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
     .tabs button {
       background: transparent; color: var(--muted); border: none;
       padding: 10px 6px; border-radius: 12px; font-weight: 700;
-      font-size: 0.82rem; cursor: pointer;
+      font-size: 0.86rem; cursor: pointer;
     }
     .tabs button.active {
       background: linear-gradient(135deg, #2563eb, #4f46e5);
@@ -130,16 +130,6 @@
     .status-msg { font-size: 0.86rem; margin-bottom: 10px; color: #6ee7b7; min-height: 18px; }
     .status-msg.err { color: #fca5a5; }
 
-    /* HSC Cards */
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-    .chip {
-      background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #bfdbfe; padding: 4px 10px; border-radius: 999px; font-size: 0.82rem;
-    }
-    ol { padding-left: 18px; line-height: 1.8; color: #e2e8f0; }
-    .ans { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(16,185,129,0.14); color: #a7f3d0; font-size: 0.9rem; }
-    .ans.show { display: block; }
-
     /* Footer */
     .footer-card {
       background: linear-gradient(180deg, #101a2e, #0b1220);
@@ -154,50 +144,49 @@
   <div class="app">
     <!-- Top Header -->
     <div class="top-card">
-      <div class="brand-left" onclick="openAppOrLogin()">
+      <div class="brand-left" onclick="openApp()">
         <div class="ghost-avatar">👻</div>
         <div>
           <h1>⚡ Smart Converter</h1>
           <small>GHOST STORE PRO</small>
         </div>
       </div>
-      <button class="pill-btn" id="top-auth-btn" onclick="toggleAuthScreen()">🔐 Login</button>
+      <button class="pill-btn" id="top-auth-btn" onclick="toggleLoginView()">🔐 Login</button>
     </div>
 
-    <!-- Login Card (with Save Button) -->
+    <!-- Login View (with Save button) -->
     <section id="view-login" class="view">
       <div class="card">
-        <h2 style="margin:0 0 6px;">Account Login</h2>
+        <h2 style="margin:0 0 6px;">Login</h2>
         <p style="margin:0 0 14px; color:var(--muted); font-size:0.88rem;">
-          ইউজার ও পাসওয়ার্ড সেভ করলে পরেরবার অটোমেটিক বসে যাবে।
+          Save চাপলে User ও Password ব্রাউজারে সেভ থাকবে।
         </p>
         <div id="login-status" class="status-msg"></div>
 
         <form id="login-form" autocomplete="on">
           <div class="field">
-            <label for="user-input">Username / User ID</label>
-            <input type="text" id="user-input" name="username" autocomplete="username" placeholder="যেমন: ghost_r" />
+            <label for="user-input">User ID / Username</label>
+            <input type="text" id="user-input" name="username" autocomplete="username" placeholder="ইউজার লিখুন" />
           </div>
           <div class="field">
             <label for="pass-input">Password</label>
             <input type="password" id="pass-input" name="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন" />
           </div>
           <div class="row-2" style="margin-bottom:10px;">
-            <button type="button" class="btn-ghost" onclick="saveCredentials()">💾 Save</button>
-            <button type="button" class="btn-ghost" onclick="clearCredentials()">🗑 Clear</button>
+            <button type="button" class="btn-ghost" onclick="saveCreds()">💾 Save</button>
+            <button type="button" class="btn-ghost" onclick="clearCreds()">🗑 Clear</button>
           </div>
-          <button type="submit" class="btn-green">Login &amp; Continue</button>
+          <button type="submit" class="btn-green">Login</button>
         </form>
       </div>
     </section>
 
-    <!-- Main App -->
+    <!-- Main App (Old 3 Tabs) -->
     <section id="view-app" class="view active">
       <div class="tabs">
         <button class="active" onclick="switchTab('conv', this)">সংখ্যা রূপান্তর</button>
         <button onclick="switchTab('calc', this)">ক্যালকুলেটর</button>
         <button onclick="switchTab('text', this)">টেক্সট ⇄ কোড</button>
-        <button onclick="switchTab('hsc', this)">HSC Practice</button>
       </div>
 
       <!-- 1. Converter -->
@@ -263,26 +252,13 @@
         <button class="btn-green" id="tc-btn" onclick="runTextCode()">কোডে রূপান্তর করুন</button>
         <div id="tc-out"></div>
       </div>
-
-      <!-- 4. HSC Practice (data.json) -->
-      <div id="tab-hsc" class="card tab-panel" style="display:none;">
-        <div class="row-2" style="margin-bottom:14px;">
-          <select id="hsc-topic" onchange="renderHsc()">
-            <option value="phrases">Phrases &amp; Words</option>
-            <option value="changing">Changing Sentences</option>
-            <option value="verbs">Right Form of Verbs</option>
-          </select>
-          <button class="btn-ghost" onclick="loadHscData()">↻ Reload data.json</button>
-        </div>
-        <div id="hsc-list"></div>
-      </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Footer (Edit Channel & Group links here) -->
     <div class="footer-card">
       <div class="social-row">
-        <a href="#" target="_blank" class="pill-btn" style="border-radius:12px; padding:11px;">📢 Telegram Channel</a>
-        <a href="#" target="_blank" class="btn-green" style="text-decoration:none; padding:11px;">💬 সাহায্যের জন্য Group</a>
+        <a href="https://t.me/YOUR_CHANNEL" target="_blank" class="pill-btn" style="border-radius:12px; padding:11px;">📢 Telegram Channel</a>
+        <a href="https://t.me/YOUR_GROUP" target="_blank" class="btn-green" style="text-decoration:none; padding:11px;">💬 সাহায্যের জন্য Group</a>
       </div>
       <div class="credit">
         Presented by: <strong>Ghost Official</strong><br />
@@ -294,9 +270,7 @@
   <script>
     const CRED_KEY = 'ghost_saved_cred';
     let textMode = 'enc';
-    let HSC_DATA = null;
 
-    // Load saved credentials on start
     (function initCreds() {
       try {
         const saved = JSON.parse(localStorage.getItem(CRED_KEY) || 'null');
@@ -308,12 +282,12 @@
       } catch {}
     })();
 
-    function saveCredentials() {
+    function saveCreds() {
       const user = document.getElementById('user-input').value.trim();
       const pass = document.getElementById('pass-input').value;
       const st = document.getElementById('login-status');
       if (!user) {
-        st.textContent = 'আগে Username লিখুন!';
+        st.textContent = 'আগে User ID লিখুন!';
         st.className = 'status-msg err';
         return;
       }
@@ -323,7 +297,7 @@
       st.className = 'status-msg';
     }
 
-    function clearCredentials() {
+    function clearCreds() {
       localStorage.removeItem(CRED_KEY);
       document.getElementById('user-input').value = '';
       document.getElementById('pass-input').value = '';
@@ -333,23 +307,23 @@
       st.className = 'status-msg';
     }
 
-    function toggleAuthScreen() {
-      const loginView = document.getElementById('view-login');
-      const appView = document.getElementById('view-app');
-      const showLogin = !loginView.classList.contains('active');
-      loginView.classList.toggle('active', showLogin);
-      appView.classList.toggle('active', !showLogin);
+    function toggleLoginView() {
+      const lv = document.getElementById('view-login');
+      const av = document.getElementById('view-app');
+      const open = !lv.classList.contains('active');
+      lv.classList.toggle('active', open);
+      av.classList.toggle('active', !open);
     }
 
-    function openAppOrLogin() {
+    function openApp() {
       document.getElementById('view-login').classList.remove('active');
       document.getElementById('view-app').classList.add('active');
     }
 
     document.getElementById('login-form').addEventListener('submit', function(e) {
       e.preventDefault();
-      saveCredentials();
-      openAppOrLogin();
+      saveCreds();
+      openApp();
     });
 
     function switchTab(name, btn) {
@@ -357,7 +331,6 @@
       btn.classList.add('active');
       document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
       document.getElementById('tab-' + name).style.display = 'block';
-      if (name === 'hsc' && !HSC_DATA) loadHscData();
     }
 
     function parseBaseFloat(str, base) {
@@ -394,9 +367,7 @@
       return res;
     }
 
-    function copyText(txt) {
-      navigator.clipboard?.writeText(txt);
-    }
+    function copyText(txt) { navigator.clipboard?.writeText(txt); }
 
     function makeOutBox(label, val) {
       return `<div class="out-box"><div><small>${label}</small><strong>${val}</strong></div><button class="copy-btn" onclick="copyText('${String(val).replace(/'/g, "\\'")}')">Copy</button></div>`;
@@ -455,32 +426,6 @@
           out.innerHTML = makeOutBox('Error', 'সঠিক বাইনারি দিন');
         }
       }
-    }
-
-    async function loadHscData() {
-      try {
-        const res = await fetch('./data.json', { cache: 'no-store' });
-        HSC_DATA = await res.json();
-        renderHsc();
-      } catch {
-        document.getElementById('hsc-list').innerHTML = '<p style="color:#fca5a5;">data.json লোড করা যায়নি।</p>';
-      }
-    }
-
-    function renderHsc() {
-      const topic = document.getElementById('hsc-topic').value;
-      const boards = HSC_DATA?.hsc?.english?.[topic] || [];
-      const el = document.getElementById('hsc-list');
-      if (!boards.length) return (el.innerHTML = '<p style="color:var(--muted);">এই টপিকে বোর্ড নেই।</p>');
-      el.innerHTML = boards.map((b, i) => `
-        <div class="card" style="margin-bottom:12px;">
-          <h3 style="margin:0 0 8px;">${i + 1}. ${b.board}</h3>
-          ${(b.chips || []).length ? `<div class="chips">${b.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>` : ''}
-          <ol type="a">${(b.questions || []).map(q => `<li>${q}</li>`).join('')}</ol>
-          <button class="copy-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show / Hide Answers</button>
-          <div class="ans">${b.answers || ''}</div>
-        </div>
-      `).join('');
     }
   </script>
 </body>
