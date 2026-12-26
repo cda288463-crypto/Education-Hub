@@ -3,466 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduHub — Ghost Official</title>
+  <title>Smart Converter Pro — Ghost Official</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --dark: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success-bg: #ecfdf5;
-      --success-text: #065f46;
-      --error-bg: #fef2f2;
-      --error-text: #b91c1c;
+      --bg: #070b14;
+      --panel: #0f172a;
+      --card: #111b2e;
+      --border: #233554;
+      --blue: #2563eb;
+      --blue-glow: rgba(37, 99, 235, 0.45);
+      --green: #10b981;
+      --green-dark: #059669;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--dark);
+      background: radial-gradient(circle at top, #13254a 0%, var(--bg) 60%);
+      color: var(--text);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      padding: 14px;
     }
 
-    .view { display: none; width: 100%; }
-    .view.active { display: block; animation: fadeIn 0.3s ease; }
+    .app { max-width: 540px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .view { display: none; }
+    .view.active { display: flex; flex-direction: column; gap: 14px; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* 1. Auth (Login + Sign Up) */
-    .login-wrapper {
-      min-height: 100vh;
+    /* Header Card */
+    .top-card {
+      background: linear-gradient(145deg, #13203b, #0c1426);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    }
-    .login-card {
-      background: var(--card);
-      width: 100%;
-      max-width: 410px;
-      padding: 30px 24px;
-      border-radius: 16px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      text-align: center;
-    }
-    .login-card h1 { margin: 0 0 6px; font-size: 1.6rem; color: var(--primary-dark); }
-    .login-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
-
-    .auth-tabs {
-      display: flex;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-    }
-    .auth-tabs button {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .auth-tabs button.active { background: var(--primary); color: #fff; }
-
-    .input-group { text-align: left; margin-bottom: 14px; }
-    .input-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
-    .input-group input, .input-group select {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.98rem;
-      outline: none;
-      background: #fff;
-      color: var(--dark);
-    }
-    .input-group input:focus, .input-group select:focus { border-color: var(--primary); }
-
-    .msg {
-      display: none;
-      font-size: 0.88rem;
-      padding: 9px 12px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      text-align: left;
-    }
-    .msg.error { display: block; background: var(--error-bg); color: var(--error-text); border: 1px solid #fecaca; }
-    .msg.success { display: block; background: var(--success-bg); color: var(--success-text); border: 1px solid #a7f3d0; }
-
-    .btn {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 0.96rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      text-align: center;
-    }
-    .btn:hover { background: var(--primary-dark); }
-    .btn-full { width: 100%; }
-    .btn-outline {
-      background: #fff;
-      color: var(--dark);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      font-size: 0.88rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .btn-outline:hover { background: #e2e8f0; }
-
-    /* 2. Welcome */
-    .welcome-wrapper {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      background: linear-gradient(135deg, #1d4ed8, #0f172a);
-      color: #fff;
-    }
-    .welcome-wrapper h1 { font-size: 2.1rem; margin: 0 0 10px; }
-    .dev-badge {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      margin: 16px 0 26px;
-    }
-
-    /* App Shell */
-    header {
-      background: #0f172a;
-      color: #fff;
-      padding: 15px 20px;
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
-    header .brand { font-size: 1.2rem; font-weight: 700; cursor: pointer; }
-    header .user-area { font-size: 0.9rem; display: flex; align-items: center; gap: 10px; }
+    .brand-left { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .ghost-avatar {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: grid; place-items: center; font-size: 1.5rem;
+    }
+    .brand-left h1 { margin: 0; font-size: 1.15rem; }
+    .brand-left small { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.08em; }
 
-    .container { max-width: 960px; margin: 24px auto; padding: 0 16px; width: 100%; }
-    .breadcrumb { margin-bottom: 16px; font-size: 0.9rem; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .breadcrumb button { background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer; padding: 0; font-size: 0.9rem; }
+    .pill-btn {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff; border: none; border-radius: 999px;
+      padding: 8px 14px; font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; text-decoration: none; white-space: nowrap;
+      box-shadow: 0 0 16px var(--blue-glow);
+    }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 14px; }
+    /* Main Tabs */
+    .tabs {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .tabs button {
+      background: transparent; color: var(--muted); border: none;
+      padding: 10px 6px; border-radius: 12px; font-weight: 700;
+      font-size: 0.82rem; cursor: pointer;
+    }
+    .tabs button.active {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff; box-shadow: 0 0 18px var(--blue-glow);
+    }
+
+    /* Cards & Inputs */
     .card {
-      background: var(--card);
+      background: linear-gradient(180deg, #121d33, #0d1526);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
-    .card:hover { transform: translateY(-3px); border-color: var(--primary); }
-    .card.static { cursor: default; transform: none; }
-    .card h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--primary-dark); }
-    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.9rem; color: #cbd5e1; margin-bottom: 7px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: #09101f; color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 0.98rem; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #3b82f6; }
 
-    .phrase-box {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      padding: 12px;
-      border-radius: 10px;
-      margin: 12px 0;
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-green {
+      width: 100%; border: none; border-radius: 12px; padding: 13px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.35);
     }
+    .btn-blue {
+      width: 100%; border: none; border-radius: 12px; padding: 12px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-ghost {
+      width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 11px;
+      background: #0b1324; color: #e2e8f0; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    }
+
+    .out-box {
+      background: #09101f; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-top: 10px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px;
+    }
+    .out-box small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .out-box strong { color: #34d399; word-break: break-all; }
+    .copy-btn {
+      background: #1e293b; color: #f8fafc; border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 0.8rem; cursor: pointer;
+    }
+
+    .status-msg { font-size: 0.86rem; margin-bottom: 10px; color: #6ee7b7; min-height: 18px; }
+    .status-msg.err { color: #fca5a5; }
+
+    /* HSC Cards */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
     .chip {
-      background: #eff6ff;
-      color: #1e40af;
-      border: 1px solid #bfdbfe;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #bfdbfe; padding: 4px 10px; border-radius: 999px; font-size: 0.82rem;
     }
-    ol { padding-left: 20px; line-height: 1.85; }
-    .answer-box {
-      display: none;
-      margin-top: 14px;
-      background: var(--success-bg);
-      color: var(--success-text);
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 0.94rem;
-    }
-    .answer-box.show { display: block; }
+    ol { padding-left: 18px; line-height: 1.8; color: #e2e8f0; }
+    .ans { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(16,185,129,0.14); color: #a7f3d0; font-size: 0.9rem; }
+    .ans.show { display: block; }
 
-    /* Tools */
-    .tool-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tool-tabs button {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--dark);
-      padding: 9px 14px;
-      border-radius: 9px;
-      font-weight: 600;
-      cursor: pointer;
+    /* Footer */
+    .footer-card {
+      background: linear-gradient(180deg, #101a2e, #0b1220);
+      border: 1px solid var(--border); border-radius: 18px; padding: 16px; text-align: center;
     }
-    .tool-tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .tool-panel { display: none; }
-    .tool-panel.active { display: block; }
-    .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 14px; }
-    .res-item { background: #f8fafc; border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; }
-    .res-item small { color: var(--muted); display: block; margin-bottom: 3px; }
-    .res-item strong { color: var(--success-text); word-break: break-all; }
-
-    .social-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
-
-    footer {
-      margin-top: auto;
-      text-align: center;
-      padding: 18px 14px;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    footer strong { color: var(--dark); }
-
-    @media print {
-      header, .breadcrumb, .print-hide, .social-bar, footer { display: none !important; }
-      .answer-box { display: block !important; }
-      body { background: #fff; }
-    }
+    .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .credit { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    .credit strong { color: #60a5fa; }
   </style>
 </head>
 <body>
-
-  <!-- 1. AUTH -->
-  <section id="view-auth" class="view active">
-    <div class="login-wrapper">
-      <div class="login-card">
-        <h1>EduHub</h1>
-        <p>প্র্যাকটিস শুরু করতে অ্যাকাউন্টে লগইন করুন</p>
-
-        <div class="auth-tabs">
-          <button id="tab-login" class="active" onclick="switchAuthTab('login')">Login</button>
-          <button id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+  <div class="app">
+    <!-- Top Header -->
+    <div class="top-card">
+      <div class="brand-left" onclick="openAppOrLogin()">
+        <div class="ghost-avatar">👻</div>
+        <div>
+          <h1>⚡ Smart Converter</h1>
+          <small>GHOST STORE PRO</small>
         </div>
+      </div>
+      <button class="pill-btn" id="top-auth-btn" onclick="toggleAuthScreen()">🔐 Login</button>
+    </div>
 
-        <div id="auth-msg" class="msg"></div>
+    <!-- Login Card (with Save Button) -->
+    <section id="view-login" class="view">
+      <div class="card">
+        <h2 style="margin:0 0 6px;">Account Login</h2>
+        <p style="margin:0 0 14px; color:var(--muted); font-size:0.88rem;">
+          ইউজার ও পাসওয়ার্ড সেভ করলে পরেরবার অটোমেটিক বসে যাবে।
+        </p>
+        <div id="login-status" class="status-msg"></div>
 
-        <form id="login-form">
-          <div class="input-group">
-            <label for="login-user">Username</label>
-            <input type="text" id="login-user" placeholder="আপনার ইউজারনেম লিখুন" required />
+        <form id="login-form" autocomplete="on">
+          <div class="field">
+            <label for="user-input">Username / User ID</label>
+            <input type="text" id="user-input" name="username" autocomplete="username" placeholder="যেমন: ghost_r" />
           </div>
-          <div class="input-group">
-            <label for="login-pass">Password</label>
-            <input type="password" id="login-pass" placeholder="পাসওয়ার্ড লিখুন" required />
+          <div class="field">
+            <label for="pass-input">Password</label>
+            <input type="password" id="pass-input" name="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন" />
           </div>
-          <button type="submit" class="btn btn-full">Login &amp; Enter</button>
-        </form>
-
-        <form id="signup-form" style="display:none;">
-          <div class="input-group">
-            <label for="reg-name">Full Name</label>
-            <input type="text" id="reg-name" placeholder="আপনার পুরো নাম" required />
+          <div class="row-2" style="margin-bottom:10px;">
+            <button type="button" class="btn-ghost" onclick="saveCredentials()">💾 Save</button>
+            <button type="button" class="btn-ghost" onclick="clearCredentials()">🗑 Clear</button>
           </div>
-          <div class="input-group">
-            <label for="reg-user">Username</label>
-            <input type="text" id="reg-user" placeholder="যেমন: ghost123" required />
-          </div>
-          <div class="input-group">
-            <label for="reg-pass">Password (৪+ অক্ষর)</label>
-            <input type="password" id="reg-pass" placeholder="পাসওয়ার্ড দিন" minlength="4" required />
-          </div>
-          <button type="submit" class="btn btn-full">Create Account</button>
+          <button type="submit" class="btn-green">Login &amp; Continue</button>
         </form>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 2. WELCOME -->
-  <section id="view-welcome" class="view">
-    <div class="welcome-wrapper">
-      <h1 id="welcome-text">Welcome!</h1>
-      <p style="max-width: 520px; opacity: 0.92; margin: 0;">
-        আমাদের এডুকেশন পোর্টালে আপনাকে স্বাগতম। এখানে HSC বোর্ড প্রশ্ন ও স্মার্ট টুলস সহজেই ব্যবহার করতে পারবেন।
-      </p>
-      <div class="dev-badge">
-        Presented by <strong>Ghost Official</strong> • Developed by <strong>Ghost R</strong>
+    <!-- Main App -->
+    <section id="view-app" class="view active">
+      <div class="tabs">
+        <button class="active" onclick="switchTab('conv', this)">সংখ্যা রূপান্তর</button>
+        <button onclick="switchTab('calc', this)">ক্যালকুলেটর</button>
+        <button onclick="switchTab('text', this)">টেক্সট ⇄ কোড</button>
+        <button onclick="switchTab('hsc', this)">HSC Practice</button>
       </div>
-      <button class="btn" style="background:#fff; color:#0f172a;" onclick="goTo('view-home')">
-        Go to Home Page →
-      </button>
-    </div>
-  </section>
 
-  <!-- APP SHELL -->
-  <div id="app-shell" style="display:none; flex-direction:column; min-height:100vh;">
-    <header>
-      <div class="brand" onclick="goTo('view-home')">EduHub Practice</div>
-      <div class="user-area">
-        <span id="header-user">Student</span>
-        <button class="btn-outline" style="color:#fff; background:transparent; border-color:rgba(255,255,255,0.4);" onclick="logout()">Logout</button>
+      <!-- 1. Converter -->
+      <div id="tab-conv" class="card tab-panel">
+        <div class="field">
+          <label>ইনপুট সংখ্যা (ভগ্নাংশ সহ, যেমন: 101.11 বা 25.5):</label>
+          <input type="text" id="conv-in" placeholder="সংখ্যা লিখুন..." />
+        </div>
+        <div class="field">
+          <label>কোন পদ্ধতিতে আছে?</label>
+          <select id="conv-base">
+            <option value="10">Decimal (10)</option>
+            <option value="2">Binary (2)</option>
+            <option value="8">Octal (8)</option>
+            <option value="16">Hexadecimal (16)</option>
+          </select>
+        </div>
+        <button class="btn-green" onclick="runConvert()">রূপান্তর করুন</button>
+        <div id="conv-out"></div>
       </div>
-    </header>
 
-    <main class="container">
-      <!-- HOME -->
-      <section id="view-home" class="view">
-        <h2>Home Page — শ্রেণি নির্বাচন করুন</h2>
-        <div class="grid">
-          <div class="card" onclick="goTo('view-hsc-subjects')">
-            <h3>🎓 HSC</h3>
-            <p>একাদশ ও দ্বাদশ শ্রেণির বোর্ড প্রশ্ন ও প্র্যাকটিস।</p>
-          </div>
-          <div class="card" onclick="goTo('view-tools')">
-            <h3>💻 ICT &amp; Tools</h3>
-            <p>সংখ্যা রূপান্তর, ক্যালকুলেটর ও টেক্সট ↔ কোড।</p>
-          </div>
-          <div class="card" onclick="alert('SSC সেকশন খুব শীঘ্রই যুক্ত করা হবে!')">
-            <h3>📘 SSC</h3>
-            <p>নবম ও দশম শ্রেণির নোটস ও মডেল টেস্ট (Coming Soon)।</p>
-          </div>
+      <!-- 2. Calculator -->
+      <div id="tab-calc" class="card tab-panel" style="display:none;">
+        <div class="field">
+          <label>প্রথম সংখ্যা:</label>
+          <input type="text" id="calc-a" placeholder="যেমন: 1010.1" />
         </div>
-        <div class="social-bar">
-          <a href="#" target="_blank" class="btn">📢 Telegram Channel</a>
-          <a href="#" target="_blank" class="btn-outline">💬 সাহায্যের জন্য Group</a>
+        <div class="field">
+          <label>দ্বিতীয় সংখ্যা:</label>
+          <input type="text" id="calc-b" placeholder="যেমন: 110.1" />
         </div>
-      </section>
-
-      <!-- HSC SUBJECTS -->
-      <section id="view-hsc-subjects" class="view">
-        <div class="breadcrumb"><button onclick="goTo('view-home')">Home</button> / <span>HSC</span></div>
-        <h2>HSC — বিষয় নির্বাচন করুন</h2>
-        <div class="grid">
-          <div class="card" onclick="goTo('view-hsc-english')">
-            <h3>📖 English (2nd Paper)</h3>
-            <p>Phrases &amp; Words, Changing Sentences, Right Form of Verbs।</p>
-          </div>
-          <div class="card" onclick="goTo('view-tools')">
-            <h3>⚡ Smart Converter Pro</h3>
-            <p>ICT প্র্যাকটিক্যাল কনভার্টার ও ক্যালকুলেটর।</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- HSC ENGLISH -->
-      <section id="view-hsc-english" class="view">
-        <div class="breadcrumb">
-          <button onclick="goTo('view-home')">Home</button> /
-          <button onclick="goTo('view-hsc-subjects')">HSC</button> /
-          <span>English</span>
-        </div>
-        <h2>English Grammar Topics</h2>
-        <div class="grid">
-          <div class="card" onclick="goTo('view-phrases')">
-            <h3>1. Special Uses of Phrases &amp; Words</h3>
-            <p>data.json থেকে লোড হওয়া বোর্ড প্রশ্ন ও উত্তর।</p>
-          </div>
-          <div class="card" onclick="goTo('view-changing')">
-            <h3>2. Changing Sentences</h3>
-            <p>Transformation of Sentences প্র্যাকটিস।</p>
-          </div>
-          <div class="card" onclick="goTo('view-verbs')">
-            <h3>3. Right Form of Verbs</h3>
-            <p>সঠিক Verb ফর্ম দিয়ে শূন্যস্থান পূরণ।</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- PHRASES -->
-      <section id="view-phrases" class="view">
-        <div class="breadcrumb">
-          <button onclick="goTo('view-home')">Home</button> /
-          <button onclick="goTo('view-hsc-subjects')">HSC</button> /
-          <button onclick="goTo('view-hsc-english')">English</button> /
-          <span>Phrases &amp; Words</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <h2 style="margin:0;">Special Uses of Phrases &amp; Words</h2>
-          <button class="btn print-hide" onclick="window.print()">Print / Save PDF</button>
-        </div>
-        <div id="phrases-list"></div>
-      </section>
-
-      <!-- CHANGING -->
-      <section id="view-changing" class="view">
-        <div class="breadcrumb">
-          <button onclick="goTo('view-home')">Home</button> /
-          <button onclick="goTo('view-hsc-subjects')">HSC</button> /
-          <button onclick="goTo('view-hsc-english')">English</button> /
-          <span>Changing Sentences</span>
-        </div>
-        <h2>Changing Sentences — Practice</h2>
-        <div id="changing-list"></div>
-      </section>
-
-      <!-- VERBS -->
-      <section id="view-verbs" class="view">
-        <div class="breadcrumb">
-          <button onclick="goTo('view-home')">Home</button> /
-          <button onclick="goTo('view-hsc-subjects')">HSC</button> /
-          <button onclick="goTo('view-hsc-english')">English</button> /
-          <span>Right Form of Verbs</span>
-        </div>
-        <h2>Right Form of Verbs — Practice</h2>
-        <div id="verbs-list"></div>
-      </section>
-
-      <!-- ICT TOOLS -->
-      <section id="view-tools" class="view">
-        <div class="breadcrumb"><button onclick="goTo('view-home')">Home</button> / <span>ICT &amp; Tools</span></div>
-        <h2>Smart Converter Pro</h2>
-        <div class="tool-tabs">
-          <button class="active" onclick="switchTool('conv', this)">সংখ্যা রূপান্তর</button>
-          <button onclick="switchTool('calc', this)">ক্যালকুলেটর</button>
-          <button onclick="switchTool('text', this)">টেক্সট ⇄ কোড</button>
-        </div>
-
-        <div id="tool-conv" class="tool-panel active card static">
-          <div class="input-group">
-            <label>ইনপুট সংখ্যা (ভগ্নাংশ সহ):</label>
-            <input type="text" id="conv-input" placeholder="যেমন: 101.11 বা 25.5" />
-          </div>
-          <div class="input-group">
-            <label>কোন পদ্ধতিতে আছে?</label>
-            <select id="conv-base">
-              <option value="10">Decimal (10)</option>
-              <option value="2">Binary (2)</option>
-              <option value="8">Octal (8)</option>
-              <option value="16">Hexadecimal (16)</option>
+        <div class="field">
+          <label>পদ্ধতি ও কাজ:</label>
+          <div class="row-2">
+            <select id="calc-base">
+              <option value="2">Binary</option>
+              <option value="10">Decimal</option>
+              <option value="8">Octal</option>
+              <option value="16">Hex</option>
             </select>
-          </div>
-          <button class="btn btn-full" onclick="convertNumber()">রূপান্তর করুন</button>
-          <div id="conv-results" class="result-grid"></div>
-        </div>
-
-        <div id="tool-calc" class="tool-panel card static">
-          <div class="input-group"><label>প্রথম সংখ্যা:</label><input type="number" id="calc-a" step="any" /></div>
-          <div class="input-group">
-            <label>অপারেশন:</label>
             <select id="calc-op">
               <option value="+">যোগ (+)</option>
               <option value="-">বিয়োগ (−)</option>
@@ -470,247 +245,243 @@
               <option value="/">ভাগ (÷)</option>
             </select>
           </div>
-          <div class="input-group"><label>দ্বিতীয় সংখ্যা:</label><input type="number" id="calc-b" step="any" /></div>
-          <button class="btn btn-full" onclick="calculate()">হিসাব করুন</button>
-          <div id="calc-result" class="res-item" style="margin-top:14px; display:none;"><small>ফলাফল:</small><strong id="calc-out"></strong></div>
         </div>
+        <button class="btn-green" onclick="runCalc()">হিসাব করুন</button>
+        <div id="calc-out"></div>
+      </div>
 
-        <div id="tool-text" class="tool-panel card static">
-          <div class="input-group"><label>টেক্সট বা বাইনারি কোড:</label><input type="text" id="tc-input" /></div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn" style="flex:1;" onclick="textToBin()">Text → Binary</button>
-            <button class="btn-outline" style="flex:1;" onclick="binToText()">Binary → Text</button>
-          </div>
-          <div id="tc-result" class="res-item" style="margin-top:14px; display:none;"><small>ফলাফল:</small><strong id="tc-out"></strong></div>
+      <!-- 3. Text <-> Code -->
+      <div id="tab-text" class="card tab-panel" style="display:none;">
+        <div class="row-2" style="margin-bottom:14px;">
+          <button class="btn-blue" id="mode-enc" onclick="setTextMode('enc')">টেক্সট → কোড</button>
+          <button class="btn-ghost" id="mode-dec" onclick="setTextMode('dec')">কোড → টেক্সট</button>
         </div>
-      </section>
-    </main>
+        <div class="field">
+          <label id="tc-label">বাংলা বা ইংরেজি টেক্সট লিখুন:</label>
+          <textarea id="tc-in" rows="3" placeholder="এখানে লিখুন..."></textarea>
+        </div>
+        <button class="btn-green" id="tc-btn" onclick="runTextCode()">কোডে রূপান্তর করুন</button>
+        <div id="tc-out"></div>
+      </div>
 
-    <footer>
-      Presented by <strong>Ghost Official</strong> | Developed by <strong>Ghost R</strong>
-    </footer>
+      <!-- 4. HSC Practice (data.json) -->
+      <div id="tab-hsc" class="card tab-panel" style="display:none;">
+        <div class="row-2" style="margin-bottom:14px;">
+          <select id="hsc-topic" onchange="renderHsc()">
+            <option value="phrases">Phrases &amp; Words</option>
+            <option value="changing">Changing Sentences</option>
+            <option value="verbs">Right Form of Verbs</option>
+          </select>
+          <button class="btn-ghost" onclick="loadHscData()">↻ Reload data.json</button>
+        </div>
+        <div id="hsc-list"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer-card">
+      <div class="social-row">
+        <a href="#" target="_blank" class="pill-btn" style="border-radius:12px; padding:11px;">📢 Telegram Channel</a>
+        <a href="#" target="_blank" class="btn-green" style="text-decoration:none; padding:11px;">💬 সাহায্যের জন্য Group</a>
+      </div>
+      <div class="credit">
+        Presented by: <strong>Ghost Official</strong><br />
+        Developed by: <strong>Ghost R</strong>
+      </div>
+    </div>
   </div>
 
   <script>
-    const USERS_KEY = 'eduhub_ghost_users';
-    const SESSION_KEY = 'eduhub_ghost_session';
-    const appShell = document.getElementById('app-shell');
+    const CRED_KEY = 'ghost_saved_cred';
+    let textMode = 'enc';
+    let HSC_DATA = null;
 
-    function getUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); }
-    function showAuthMsg(text, type) {
-      const el = document.getElementById('auth-msg');
-      el.textContent = text;
-      el.className = 'msg ' + type;
-    }
-    function switchAuthTab(tab) {
-      const isLogin = tab === 'login';
-      document.getElementById('tab-login').classList.toggle('active', isLogin);
-      document.getElementById('tab-signup').classList.toggle('active', !isLogin);
-      document.getElementById('login-form').style.display = isLogin ? 'block' : 'none';
-      document.getElementById('signup-form').style.display = isLogin ? 'none' : 'block';
-      document.getElementById('auth-msg').className = 'msg';
-    }
+    // Load saved credentials on start
+    (function initCreds() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CRED_KEY) || 'null');
+        if (saved?.user) {
+          document.getElementById('user-input').value = saved.user;
+          document.getElementById('pass-input').value = saved.pass || '';
+          document.getElementById('top-auth-btn').textContent = '👤 ' + saved.user;
+        }
+      } catch {}
+    })();
 
-    function enterApp(userObj, skipWelcome = false) {
-      document.getElementById('welcome-text').textContent = `Welcome, ${userObj.name}!`;
-      document.getElementById('header-user').textContent = `Hi, ${userObj.name}`;
-      document.getElementById('view-auth').classList.remove('active');
-      if (skipWelcome) {
-        goTo('view-home');
-      } else {
-        document.getElementById('view-welcome').classList.add('active');
+    function saveCredentials() {
+      const user = document.getElementById('user-input').value.trim();
+      const pass = document.getElementById('pass-input').value;
+      const st = document.getElementById('login-status');
+      if (!user) {
+        st.textContent = 'আগে Username লিখুন!';
+        st.className = 'status-msg err';
+        return;
       }
+      localStorage.setItem(CRED_KEY, JSON.stringify({ user, pass }));
+      document.getElementById('top-auth-btn').textContent = '👤 ' + user;
+      st.textContent = 'User ও Password সেভ হয়েছে!';
+      st.className = 'status-msg';
     }
 
-    document.getElementById('signup-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('reg-name').value.trim();
-      const user = document.getElementById('reg-user').value.trim().toLowerCase();
-      const pass = document.getElementById('reg-pass').value;
-      const users = getUsers();
-      if (users[user]) return showAuthMsg('এই ইউজারনেমটি আগে থেকেই আছে!', 'error');
-      users[user] = { name, pass };
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-      showAuthMsg('অ্যাকাউন্ট তৈরি হয়েছে! এখন Login করুন।', 'success');
-      switchAuthTab('login');
-      document.getElementById('login-user').value = user;
-    });
+    function clearCredentials() {
+      localStorage.removeItem(CRED_KEY);
+      document.getElementById('user-input').value = '';
+      document.getElementById('pass-input').value = '';
+      document.getElementById('top-auth-btn').textContent = '🔐 Login';
+      const st = document.getElementById('login-status');
+      st.textContent = 'সেভ করা তথ্য মুছে ফেলা হয়েছে।';
+      st.className = 'status-msg';
+    }
+
+    function toggleAuthScreen() {
+      const loginView = document.getElementById('view-login');
+      const appView = document.getElementById('view-app');
+      const showLogin = !loginView.classList.contains('active');
+      loginView.classList.toggle('active', showLogin);
+      appView.classList.toggle('active', !showLogin);
+    }
+
+    function openAppOrLogin() {
+      document.getElementById('view-login').classList.remove('active');
+      document.getElementById('view-app').classList.add('active');
+    }
 
     document.getElementById('login-form').addEventListener('submit', function(e) {
       e.preventDefault();
-      const user = document.getElementById('login-user').value.trim().toLowerCase();
-      const pass = document.getElementById('login-pass').value;
-      const users = getUsers();
-      if (!users[user]) return showAuthMsg('অ্যাকাউন্ট পাওয়া যায়নি! আগে Sign Up করুন।', 'error');
-      if (users[user].pass !== pass) return showAuthMsg('পাসওয়ার্ড ভুল হয়েছে!', 'error');
-      const sessionUser = { user, name: users[user].name };
-      localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser));
-      enterApp(sessionUser, false);
+      saveCredentials();
+      openAppOrLogin();
     });
 
-    function goTo(viewId) {
-      document.getElementById('view-auth').classList.remove('active');
-      document.getElementById('view-welcome').classList.remove('active');
-      appShell.style.display = 'flex';
-      document.querySelectorAll('#app-shell .view').forEach(v => v.classList.remove('active'));
-      document.getElementById(viewId).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function logout() {
-      localStorage.removeItem(SESSION_KEY);
-      appShell.style.display = 'none';
-      document.getElementById('view-welcome').classList.remove('active');
-      document.getElementById('view-auth').classList.add('active');
-      document.getElementById('login-form').reset();
-      document.getElementById('auth-msg').className = 'msg';
-    }
-
-    function toggleAnswer(btn) {
-      const box = btn.nextElementSibling;
-      box.classList.toggle('show');
-      btn.textContent = box.classList.contains('show') ? 'Hide Answers' : 'Show Answers';
-    }
-
-    let SITE_DATA = null;
-    async function loadSiteData() {
-      try {
-        const res = await fetch('./data.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error('Failed');
-        SITE_DATA = await res.json();
-        renderTopic('phrases', 'phrases-list');
-        renderTopic('changing', 'changing-list');
-        renderTopic('verbs', 'verbs-list');
-      } catch {
-        const err = '<div class="card static" style="margin-top:16px;"><p style="color:#b91c1c;">data.json লোড করা যায়নি।</p></div>';
-        document.getElementById('phrases-list').innerHTML = err;
-        document.getElementById('changing-list').innerHTML = err;
-        document.getElementById('verbs-list').innerHTML = err;
-      }
-    }
-
-    function renderTopic(topicKey, containerId) {
-      const container = document.getElementById(containerId);
-      const boards = SITE_DATA?.hsc?.english?.[topicKey] || [];
-      if (!boards.length) {
-        container.innerHTML = '<div class="card static" style="margin-top:16px;"><p>এখনো কোনো বোর্ড নেই।</p></div>';
-        return;
-      }
-      container.innerHTML = boards.map((item, idx) => {
-        const chips = (item.chips && item.chips.length)
-          ? `<div class="phrase-box">${item.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>`
-          : '';
-        const qs = (item.questions || []).map(q => `<li>${q}</li>`).join('');
-        return `
-          <div class="card static" style="margin-top:16px;">
-            <h3>${idx + 1}. ${item.board}</h3>
-            ${chips}
-            <ol type="a">${qs}</ol>
-            <button class="btn-outline print-hide" onclick="toggleAnswer(this)">Show Answers</button>
-            <div class="answer-box"><strong>Answers:</strong> ${item.answers || ''}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function switchTool(name, btn) {
-      document.querySelectorAll('.tool-tabs button').forEach(b => b.classList.remove('active'));
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('tool-' + name).classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+      document.getElementById('tab-' + name).style.display = 'block';
+      if (name === 'hsc' && !HSC_DATA) loadHscData();
     }
 
-    function parseFractionToDecimal(str, base) {
-      const parts = str.toUpperCase().trim().split('.');
-      let intVal = parseInt(parts[0] || '0', base);
-      if (isNaN(intVal)) return NaN;
-      let fracVal = 0;
-      if (parts[1]) {
-        for (let i = 0; i < parts[1].length; i++) {
-          const d = parseInt(parts[1][i], base);
+    function parseBaseFloat(str, base) {
+      const [iStr, fStr] = str.toUpperCase().trim().split('.');
+      const sign = iStr.startsWith('-') ? -1 : 1;
+      const iVal = parseInt(iStr.replace('-', '') || '0', base);
+      if (isNaN(iVal)) return NaN;
+      let fVal = 0;
+      if (fStr) {
+        for (let i = 0; i < fStr.length; i++) {
+          const d = parseInt(fStr[i], base);
           if (isNaN(d)) return NaN;
-          fracVal += d / Math.pow(base, i + 1);
+          fVal += d / Math.pow(base, i + 1);
         }
       }
-      return intVal + fracVal;
+      return sign * (iVal + fVal);
     }
 
-    function formatDecimalToBase(num, base) {
-      const intPart = Math.floor(num);
-      let fracPart = num - intPart;
-      let res = intPart.toString(base).toUpperCase();
-      if (fracPart > 0) {
+    function toBaseFloat(num, base) {
+      const sign = num < 0 ? '-' : '';
+      const abs = Math.abs(num);
+      const iPart = Math.floor(abs);
+      let fPart = abs - iPart;
+      let res = sign + iPart.toString(base).toUpperCase();
+      if (fPart > 1e-9) {
         res += '.';
-        for (let i = 0; i < 6 && fracPart > 0; i++) {
-          fracPart *= base;
-          const d = Math.floor(fracPart);
+        for (let i = 0; i < 6 && fPart > 1e-9; i++) {
+          fPart *= base;
+          const d = Math.floor(fPart + 1e-12);
           res += d.toString(base).toUpperCase();
-          fracPart -= d;
+          fPart -= d;
         }
       }
       return res;
     }
 
-    function convertNumber() {
-      const input = document.getElementById('conv-input').value.trim();
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt);
+    }
+
+    function makeOutBox(label, val) {
+      return `<div class="out-box"><div><small>${label}</small><strong>${val}</strong></div><button class="copy-btn" onclick="copyText('${String(val).replace(/'/g, "\\'")}')">Copy</button></div>`;
+    }
+
+    function runConvert() {
+      const raw = document.getElementById('conv-in').value.trim();
       const base = parseInt(document.getElementById('conv-base').value, 10);
-      const out = document.getElementById('conv-results');
-      if (!input) return (out.innerHTML = '');
-      const dec = parseFractionToDecimal(input, base);
-      if (isNaN(dec)) {
-        out.innerHTML = '<div class="res-item"><small>Error</small><strong style="color:#b91c1c;">সঠিক সংখ্যা লিখুন!</strong></div>';
-        return;
-      }
-      out.innerHTML = `
-        <div class="res-item"><small>Binary (2)</small><strong>${formatDecimalToBase(dec, 2)}</strong></div>
-        <div class="res-item"><small>Octal (8)</small><strong>${formatDecimalToBase(dec, 8)}</strong></div>
-        <div class="res-item"><small>Decimal (10)</small><strong>${Number(dec.toFixed(6))}</strong></div>
-        <div class="res-item"><small>Hexadecimal (16)</small><strong>${formatDecimalToBase(dec, 16)}</strong></div>
-      `;
+      const out = document.getElementById('conv-out');
+      const dec = parseBaseFloat(raw, base);
+      if (isNaN(dec)) return (out.innerHTML = makeOutBox('Error', 'সঠিক সংখ্যা লিখুন'));
+      out.innerHTML =
+        makeOutBox('Binary', toBaseFloat(dec, 2)) +
+        makeOutBox('Octal', toBaseFloat(dec, 8)) +
+        makeOutBox('Decimal', Number(dec.toFixed(6))) +
+        makeOutBox('Hex', toBaseFloat(dec, 16));
     }
 
-    function calculate() {
-      const a = parseFloat(document.getElementById('calc-a').value);
-      const b = parseFloat(document.getElementById('calc-b').value);
+    function runCalc() {
+      const base = parseInt(document.getElementById('calc-base').value, 10);
       const op = document.getElementById('calc-op').value;
-      if (isNaN(a) || isNaN(b)) return;
-      const res = op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b : (b !== 0 ? a / b : '০ দিয়ে ভাগ সম্ভব নয়');
-      document.getElementById('calc-out').textContent = res;
-      document.getElementById('calc-result').style.display = 'block';
+      const a = parseBaseFloat(document.getElementById('calc-a').value, base);
+      const b = parseBaseFloat(document.getElementById('calc-b').value, base);
+      const out = document.getElementById('calc-out');
+      if (isNaN(a) || isNaN(b)) return (out.innerHTML = makeOutBox('Error', 'সঠিক সংখ্যা লিখুন'));
+      let res = op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b : (b !== 0 ? a / b : NaN);
+      if (isNaN(res)) return (out.innerHTML = makeOutBox('Error', 'ভাগ সম্ভব নয়'));
+      out.innerHTML = makeOutBox(`Result (${base})`, toBaseFloat(res, base)) + makeOutBox('Decimal', Number(res.toFixed(6)));
     }
 
-    function textToBin() {
-      const txt = document.getElementById('tc-input').value;
-      if (!txt) return;
-      document.getElementById('tc-out').textContent = txt.split('').map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join(' ');
-      document.getElementById('tc-result').style.display = 'block';
+    function setTextMode(mode) {
+      textMode = mode;
+      document.getElementById('mode-enc').className = mode === 'enc' ? 'btn-blue' : 'btn-ghost';
+      document.getElementById('mode-dec').className = mode === 'dec' ? 'btn-blue' : 'btn-ghost';
+      document.getElementById('tc-label').textContent = mode === 'enc' ? 'বাংলা বা ইংরেজি টেক্সট লিখুন:' : 'বাইনারি কোড লিখুন (স্পেস দিয়ে):';
+      document.getElementById('tc-btn').textContent = mode === 'enc' ? 'কোডে রূপান্তর করুন' : 'টেক্সটে রূপান্তর করুন';
     }
 
-    function binToText() {
-      const bin = document.getElementById('tc-input').value.trim().split(/\s+/);
-      try {
-        document.getElementById('tc-out').textContent = bin.map(b => String.fromCharCode(parseInt(b, 2))).join('');
-        document.getElementById('tc-result').style.display = 'block';
-      } catch {
-        document.getElementById('tc-out').textContent = 'সঠিক বাইনারি কোড দিন';
-      }
-    }
-
-    (function autoLogin() {
-      const saved = localStorage.getItem(SESSION_KEY);
-      if (!saved) return;
-      try {
-        const sessionUser = JSON.parse(saved);
-        const users = getUsers();
-        if (sessionUser?.user && users[sessionUser.user]) {
-          enterApp(sessionUser, true);
+    function runTextCode() {
+      const val = document.getElementById('tc-in').value.trim();
+      const out = document.getElementById('tc-out');
+      if (!val) return;
+      if (textMode === 'enc') {
+        const bytes = new TextEncoder().encode(val);
+        const bin = Array.from(bytes).map(b => b.toString(2).padStart(8, '0')).join(' ');
+        const hex = Array.from(bytes).map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+        const ascii = Array.from(val).map(c => c.charCodeAt(0)).join(' ');
+        const b64 = btoa(String.fromCharCode(...bytes));
+        out.innerHTML = makeOutBox('Binary', bin) + makeOutBox('Hex', hex) + makeOutBox('ASCII / Unicode', ascii) + makeOutBox('Base64', b64);
+      } else {
+        try {
+          const bytes = val.split(/\s+/).map(b => parseInt(b, 2));
+          const txt = new TextDecoder().decode(new Uint8Array(bytes));
+          out.innerHTML = makeOutBox('Text', txt);
+        } catch {
+          out.innerHTML = makeOutBox('Error', 'সঠিক বাইনারি দিন');
         }
-      } catch {
-        localStorage.removeItem(SESSION_KEY);
       }
-    })();
+    }
 
-    loadSiteData();
+    async function loadHscData() {
+      try {
+        const res = await fetch('./data.json', { cache: 'no-store' });
+        HSC_DATA = await res.json();
+        renderHsc();
+      } catch {
+        document.getElementById('hsc-list').innerHTML = '<p style="color:#fca5a5;">data.json লোড করা যায়নি।</p>';
+      }
+    }
+
+    function renderHsc() {
+      const topic = document.getElementById('hsc-topic').value;
+      const boards = HSC_DATA?.hsc?.english?.[topic] || [];
+      const el = document.getElementById('hsc-list');
+      if (!boards.length) return (el.innerHTML = '<p style="color:var(--muted);">এই টপিকে বোর্ড নেই।</p>');
+      el.innerHTML = boards.map((b, i) => `
+        <div class="card" style="margin-bottom:12px;">
+          <h3 style="margin:0 0 8px;">${i + 1}. ${b.board}</h3>
+          ${(b.chips || []).length ? `<div class="chips">${b.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>` : ''}
+          <ol type="a">${(b.questions || []).map(q => `<li>${q}</li>`).join('')}</ol>
+          <button class="copy-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show / Hide Answers</button>
+          <div class="ans">${b.answers || ''}</div>
+        </div>
+      `).join('');
+    }
   </script>
 </body>
 </html>
