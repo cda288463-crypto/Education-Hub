@@ -1,0 +1,72 @@
+{
+  "hsc": {
+    "english": {
+      "phrases": [
+        {
+          "board": "Dhaka Board – 2019",
+          "chips": [
+            "would you mind", "there", "as soon as", "was born",
+            "it is high time", "as if", "would rather", "unless",
+            "what does... look like", "have to"
+          ],
+          "questions": [
+            "Your enemies are looking for you. ______ you left this place.",
+            "It is raining heavily. ______ closing the window?",
+            "Rifat often behaves ______ he were a prince.",
+            "Humayun Ahmed was a teacher, author, dramatist and filmmaker. He ______ on 13 November 1948.",
+            "______ you work hard, you will not make a good result.",
+            "I ______ resign my job than tolerate injustice.",
+            "Son: ______ a satellite ______?",
+            "We informed the police ______ the incident took place.",
+            "Our society is full of bad persons. We ______ remain aware of them.",
+            "______ is a hue and cry on the road. Something must have happened."
+          ],
+          "answers": "(a) It is high time (b) Would you mind (c) as if (d) was born (e) Unless (f) would rather (g) What does... look like (h) as soon as (i) have to (j) There"
+        },
+        {
+          "board": "Cumilla Board – 2019",
+          "chips": [
+            "what does... look like", "how to", "in order that",
+            "it is high time", "was born", "had to", "what's it like",
+            "let alone", "unless", "lest"
+          ],
+          "questions": [
+            "The child cannot walk ______ run in the field.",
+            "Tareq Ahmed is a renowned teacher. He ______ in 1960.",
+            "At present, the children do not know ______ swim in water.",
+            "Parents ______ work hard to take care of their children.",
+            "Rima studies hard ______ GPA-5 should be missed.",
+            "Father, ______ a ghost ______?",
+            "Tanisha went to college ______ she could learn something.",
+            "______ people stopped corruption from society.",
+            "______ swimming in the river?",
+            "You will not succeed in life ______ you work hard."
+          ],
+          "answers": "(a) let alone (b) was born (c) how to (d) had to (e) lest (f) what does... look like (g) in order that (h) It is high time (i) What's it like (j) unless"
+        }
+      ],
+      "changing": [
+        {
+          "board": "Sample Board – 2024",
+          "chips": [],
+          "questions": [
+            "He is too weak to walk. (Complex)",
+            "Reading books is a good habit. (Interrogative)"
+          ],
+          "answers": "(a) He is so weak that he cannot walk. (b) Isn't reading books a good habit?"
+        }
+      ],
+      "verbs": [
+        {
+          "board": "Sample Board – 2024",
+          "chips": [],
+          "questions": [
+            "Cricket (be) ______ a very popular game in Bangladesh.",
+            "She (read) ______ a book since morning."
+          ],
+          "answers": "(a) is (b) has been reading"
+        }
+      ]
+    }
+  }
+}
