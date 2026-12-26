@@ -608,14 +608,19 @@
     document.getElementById('signup-form').addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
-      const user = document.getElementById('reg-user').value.trim().toLowerCase();
+      const rawUser = document.getElementById('reg-user').value.trim();
+      const user = rawUser.toLowerCase();
       const pass = document.getElementById('reg-pass').value;
+      if (!name || !user || pass.length < 4) return setMsg('সব ঘর সঠিকভাবে পূরণ করুন।', 'err');
+
       const users = getUsers();
-      if (users[user]) return setMsg('এই User ID দিয়ে আগে থেকেই অ্যাকাউন্ট আছে।', 'err');
+      if (users[user]) return setMsg('এই User ID দিয়ে আগে থেকেই অ্যাকাউন্ট আছে। Login করুন।', 'err');
+
       users[user] = { name, pass };
       localStorage.setItem(USERS_KEY, JSON.stringify(users));
-      localStorage.setItem(SAVED_KEY, JSON.stringify({ user, pass }));
+      localStorage.setItem(SAVED_KEY, JSON.stringify({ user: rawUser, pass }));
       localStorage.setItem(SESSION_KEY, JSON.stringify({ user, name }));
+      setMsg('অ্যাকাউন্ট তৈরি হয়েছে!', 'ok');
       enterPortal(name, false);
     });
 
@@ -625,14 +630,15 @@
       const key = rawUser.toLowerCase();
       const pass = document.getElementById('login-pass').value;
       const users = getUsers();
-      let displayName = rawUser;
-      if (users[key]) {
-        if (users[key].pass !== pass) return setMsg('Password ভুল হয়েছে!', 'err');
-        displayName = users[key].name;
-      } else {
-        users[key] = { name: rawUser, pass };
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+      if (!users[key]) {
+        return setMsg('এই অ্যাকাউন্টটি নেই। আগে Create Account করুন।', 'err');
       }
+      if (users[key].pass !== pass) {
+        return setMsg('Password ভুল হয়েছে!', 'err');
+      }
+
+      const displayName = users[key].name || rawUser;
       localStorage.setItem(SAVED_KEY, JSON.stringify({ user: rawUser, pass }));
       localStorage.setItem(SESSION_KEY, JSON.stringify({ user: key, name: displayName }));
       enterPortal(displayName, false);
@@ -646,7 +652,12 @@
           document.getElementById('login-pass').value = saved.pass || '';
         }
         const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-        if (session?.name) enterPortal(session.name, true);
+        const users = getUsers();
+        if (session?.user && users[session.user]) {
+          enterPortal(users[session.user].name || session.name, true);
+        } else {
+          localStorage.removeItem(SESSION_KEY);
+        }
       } catch {}
     })();
 
