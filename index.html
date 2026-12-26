@@ -493,6 +493,7 @@
 
   <script>
     const USERS_KEY = 'eduhub_ghost_users';
+    const SESSION_KEY = 'eduhub_ghost_session';
     const appShell = document.getElementById('app-shell');
 
     function getUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); }
@@ -508,6 +509,17 @@
       document.getElementById('login-form').style.display = isLogin ? 'block' : 'none';
       document.getElementById('signup-form').style.display = isLogin ? 'none' : 'block';
       document.getElementById('auth-msg').className = 'msg';
+    }
+
+    function enterApp(userObj, skipWelcome = false) {
+      document.getElementById('welcome-text').textContent = `Welcome, ${userObj.name}!`;
+      document.getElementById('header-user').textContent = `Hi, ${userObj.name}`;
+      document.getElementById('view-auth').classList.remove('active');
+      if (skipWelcome) {
+        goTo('view-home');
+      } else {
+        document.getElementById('view-welcome').classList.add('active');
+      }
     }
 
     document.getElementById('signup-form').addEventListener('submit', function(e) {
@@ -531,10 +543,9 @@
       const users = getUsers();
       if (!users[user]) return showAuthMsg('অ্যাকাউন্ট পাওয়া যায়নি! আগে Sign Up করুন।', 'error');
       if (users[user].pass !== pass) return showAuthMsg('পাসওয়ার্ড ভুল হয়েছে!', 'error');
-      document.getElementById('welcome-text').textContent = `Welcome, ${users[user].name}!`;
-      document.getElementById('header-user').textContent = `Hi, ${users[user].name}`;
-      document.getElementById('view-auth').classList.remove('active');
-      document.getElementById('view-welcome').classList.add('active');
+      const sessionUser = { user, name: users[user].name };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser));
+      enterApp(sessionUser, false);
     });
 
     function goTo(viewId) {
@@ -547,6 +558,7 @@
     }
 
     function logout() {
+      localStorage.removeItem(SESSION_KEY);
       appShell.style.display = 'none';
       document.getElementById('view-welcome').classList.remove('active');
       document.getElementById('view-auth').classList.add('active');
@@ -683,6 +695,20 @@
         document.getElementById('tc-out').textContent = 'সঠিক বাইনারি কোড দিন';
       }
     }
+
+    (function autoLogin() {
+      const saved = localStorage.getItem(SESSION_KEY);
+      if (!saved) return;
+      try {
+        const sessionUser = JSON.parse(saved);
+        const users = getUsers();
+        if (sessionUser?.user && users[sessionUser.user]) {
+          enterApp(sessionUser, true);
+        }
+      } catch {
+        localStorage.removeItem(SESSION_KEY);
+      }
+    })();
 
     loadSiteData();
   </script>
