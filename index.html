@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -38,7 +38,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 1. Login */
+    /* 1. Auth (Login + Create Account) */
     .login-wrapper {
       min-height: 100vh;
       display: flex;
@@ -50,17 +50,37 @@
     .login-card {
       background: var(--card);
       width: 100%;
-      max-width: 410px;
-      padding: 32px 24px;
+      max-width: 415px;
+      padding: 30px 24px;
       border-radius: 20px;
       box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35);
       text-align: center;
     }
-    .login-card h1 { margin: 0 0 8px; font-size: 2rem; color: var(--primary-dark); }
-    .login-card p { margin: 0 0 22px; color: var(--muted); font-size: 0.96rem; }
+    .login-card h1 { margin: 0 0 6px; font-size: 1.9rem; color: var(--primary-dark); }
+    .login-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; }
 
-    .input-group { text-align: left; margin-bottom: 16px; }
-    .input-group label { display: block; font-size: 0.94rem; font-weight: 600; margin-bottom: 6px; color: var(--dark); }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      gap: 4px;
+    }
+    .auth-tabs button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-tabs button.active { background: var(--primary); color: #fff; }
+
+    .input-group { text-align: left; margin-bottom: 15px; }
+    .input-group label { display: block; font-size: 0.92rem; font-weight: 600; margin-bottom: 6px; color: var(--dark); }
     .input-group input, .input-group select, .input-group textarea {
       width: 100%;
       padding: 12px 14px;
@@ -106,7 +126,7 @@
     .msg {
       display: none;
       font-size: 0.88rem;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       margin-bottom: 12px;
       text-align: left;
@@ -198,8 +218,34 @@
     .tool-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .tool-tabs button { border: 1px solid var(--border); background: #fff; color: var(--dark); padding: 10px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; }
     .tool-tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .out-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .out-box strong { color: var(--success-text); word-break: break-all; }
+
+    .out-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .out-box small { color: var(--muted); display: block; font-size: 0.8rem; margin-bottom: 2px; }
+    .out-box strong { color: var(--success-text); word-break: break-all; font-size: 0.98rem; }
+    .copy-btn {
+      background: #fff;
+      color: var(--dark);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #e2e8f0; }
+
+    .social-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 
     footer {
       margin-top: auto;
@@ -215,17 +261,25 @@
 </head>
 <body>
 
-  <!-- 1. LOGIN -->
+  <!-- 1. AUTH (Login + Create Account) -->
   <section id="view-login" class="view active">
     <div class="login-wrapper">
       <div class="login-card">
-        <h1>EduHub Login</h1>
-        <p>প্র্যাকটিস শুরু করতে আপনার নাম ও পাসওয়ার্ড দিন</p>
+        <h1>EduHub</h1>
+        <p>প্র্যাকটিস শুরু করতে অ্যাকাউন্ট তৈরি করুন বা লগইন করুন</p>
+
+        <div class="auth-tabs">
+          <button type="button" id="tab-login" class="active" onclick="switchAuthTab('login')">Login</button>
+          <button type="button" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+        </div>
+
         <div id="login-msg" class="msg"></div>
+
+        <!-- Login Form -->
         <form id="login-form" autocomplete="on">
           <div class="input-group">
-            <label for="login-name">Your Name</label>
-            <input type="text" id="login-name" name="username" autocomplete="username" placeholder="আপনার নাম লিখুন" required />
+            <label for="login-name">User ID / Name</label>
+            <input type="text" id="login-name" name="username" autocomplete="username" placeholder="আপনার নাম বা ইউজার আইডি" required />
           </div>
           <div class="input-group">
             <label for="login-pass">Password (যেকোনো ৪+ অক্ষর)</label>
@@ -237,6 +291,23 @@
           </div>
           <button type="submit" class="btn btn-full">Login &amp; Enter</button>
         </form>
+
+        <!-- Create Account Form -->
+        <form id="signup-form" style="display:none;" autocomplete="on">
+          <div class="input-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" name="name" autocomplete="name" placeholder="আপনার পুরো নাম" required />
+          </div>
+          <div class="input-group">
+            <label for="reg-user">User ID / Username</label>
+            <input type="text" id="reg-user" name="username" autocomplete="username" placeholder="যেমন: ghost_r" required />
+          </div>
+          <div class="input-group">
+            <label for="reg-pass">Create Password (৪+ অক্ষর)</label>
+            <input type="password" id="reg-pass" name="new-password" autocomplete="new-password" minlength="4" placeholder="••••••" required />
+          </div>
+          <button type="submit" class="btn btn-full">Create Account &amp; Save</button>
+        </form>
       </div>
     </div>
   </section>
@@ -244,7 +315,7 @@
   <!-- 2. WELCOME -->
   <section id="view-welcome" class="view">
     <div class="welcome-wrapper">
-      <h1 id="welcome-title">Welcome, R!</h1>
+      <h1 id="welcome-title">Welcome!</h1>
       <p>আমাদের এডুকেশন পোর্টালে আপনাকে স্বাগতম। এখানে আপনি HSC ও SSC-এর বোর্ড প্রশ্ন ও গ্রামার সহজেই প্র্যাকটিস করতে পারবেন।</p>
       <div class="dev-badge">
         Presented by <strong>Ghost Official</strong> • Developed by <strong>Ghost R</strong>
@@ -258,7 +329,7 @@
     <header>
       <div class="brand" onclick="goTo('view-home')">EduHub Practice</div>
       <div class="user-area">
-        <span id="header-user">Hi, R</span>
+        <span id="header-user">Hi, User</span>
         <button class="logout-btn" onclick="logout()">Logout</button>
       </div>
     </header>
@@ -278,8 +349,12 @@
           </div>
           <div class="card" onclick="goTo('view-tools')">
             <h3>💻 ICT &amp; Tools</h3>
-            <p>নাম্বার সিস্টেম কনভার্টার ও ক্যালকুলেটর।</p>
+            <p>নাম্বার সিস্টেম কনভার্টার, ক্যালকুলেটর ও টেক্সট ⇄ কোড।</p>
           </div>
+        </div>
+        <div class="social-bar">
+          <a href="https://t.me/YOUR_CHANNEL" target="_blank" class="btn">📢 Telegram Channel</a>
+          <a href="https://t.me/YOUR_GROUP" target="_blank" class="btn-save">💬 সাহায্যের জন্য Group</a>
         </div>
       </section>
 
@@ -302,9 +377,9 @@
         <div class="breadcrumb"><button onclick="goTo('view-home')">Home</button> / <span>ICT &amp; Tools</span></div>
         <h2 style="margin:0 0 12px;">Smart Converter Pro</h2>
         <div class="tool-tabs">
-          <button class="active" onclick="switchTool('conv', this)">সংখ্যা রূপান্তর</button>
-          <button onclick="switchTool('calc', this)">ক্যালকুলেটর</button>
-          <button onclick="switchTool('text', this)">টেক্সট ⇄ কোড</button>
+          <button type="button" class="active" onclick="switchTool('conv', this)">সংখ্যা রূপান্তর</button>
+          <button type="button" class="active-calc" onclick="switchTool('calc', this)">ক্যালকুলেটর</button>
+          <button type="button" onclick="switchTool('text', this)">টেক্সট ⇄ কোড</button>
         </div>
 
         <div id="tool-conv" class="card static tool-panel">
@@ -321,14 +396,14 @@
               <option value="16">Hexadecimal (16)</option>
             </select>
           </div>
-          <button class="btn btn-full" onclick="runConvert()">রূপান্তর করুন</button>
+          <button type="button" class="btn btn-full" onclick="runConvert()">রূপান্তর করুন</button>
           <div id="conv-out"></div>
         </div>
 
         <div id="tool-calc" class="card static tool-panel" style="display:none;">
           <div class="row-2">
-            <div class="input-group"><label>প্রথম সংখ্যা</label><input type="number" id="calc-a" step="any" /></div>
-            <div class="input-group"><label>দ্বিতীয় সংখ্যা</label><input type="number" id="calc-b" step="any" /></div>
+            <div class="input-group"><label>প্রথম সংখ্যা</label><input type="number" id="calc-a" step="any" placeholder="যেমন: 11" /></div>
+            <div class="input-group"><label>দ্বিতীয় সংখ্যা</label><input type="number" id="calc-b" step="any" placeholder="যেমন: 11" /></div>
           </div>
           <div class="input-group">
             <label>অপারেশন</label>
@@ -339,19 +414,20 @@
               <option value="/">ভাগ (÷)</option>
             </select>
           </div>
-          <button class="btn btn-full" onclick="runCalc()">হিসাব করুন</button>
+          <button type="button" class="btn btn-full" onclick="runCalc()">হিসাব করুন</button>
           <div id="calc-out"></div>
         </div>
 
         <div id="tool-text" class="card static tool-panel" style="display:none;">
+          <div class="row-2">
+            <button type="button" class="btn" id="mode-enc" onclick="setTextMode('enc')">Text → Code</button>
+            <button type="button" class="btn-save" id="mode-dec" onclick="setTextMode('dec')">Binary → Text</button>
+          </div>
           <div class="input-group">
-            <label>টেক্সট বা বাইনারি কোড</label>
+            <label id="tc-label">বাংলা বা ইংরেজি টেক্সট লিখুন:</label>
             <textarea id="tc-in" rows="3" placeholder="এখানে লিখুন..."></textarea>
           </div>
-          <div class="row-2">
-            <button class="btn" onclick="textToBin()">Text → Binary</button>
-            <button class="btn-save" onclick="binToText()">Binary → Text</button>
-          </div>
+          <button type="button" class="btn btn-full" id="tc-btn" onclick="runTextCode()">কোডে রূপান্তর করুন</button>
           <div id="tc-out"></div>
         </div>
       </section>
@@ -363,9 +439,17 @@
   </div>
 
   <script>
-    const CRED_KEY = 'eduhub_saved_cred';
+    const USERS_KEY = 'eduhub_users_v1';
+    const SAVED_KEY = 'eduhub_saved_cred_v1';
+    const SESSION_KEY = 'eduhub_session_v1';
     const appShell = document.getElementById('app-shell');
     let HSC_DATA = null;
+    let textMode = 'enc';
+
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); }
+      catch { return {}; }
+    }
 
     function setMsg(text, type) {
       const el = document.getElementById('login-msg');
@@ -373,40 +457,97 @@
       el.className = 'msg ' + type;
     }
 
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+      document.getElementById('login-form').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('signup-form').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('login-msg').className = 'msg';
+    }
+
     function saveCreds() {
-      const name = document.getElementById('login-name').value.trim();
+      const user = document.getElementById('login-name').value.trim();
       const pass = document.getElementById('login-pass').value;
-      if (!name || pass.length < 4) return setMsg('নাম ও অন্তত ৪ অক্ষরের পাসওয়ার্ড দিন।', 'err');
-      localStorage.setItem(CRED_KEY, JSON.stringify({ name, pass }));
-      setMsg('নাম ও পাসওয়ার্ড সেভ হয়েছে! পরেরবার অটো বসে যাবে।', 'ok');
+      if (!user || pass.length < 4) return setMsg('User ID ও অন্তত ৪ অক্ষরের Password দিন।', 'err');
+      localStorage.setItem(SAVED_KEY, JSON.stringify({ user, pass }));
+      setMsg('User ও Password সেভ হয়েছে! পরেরবার অটো বসে যাবে।', 'ok');
     }
 
     function clearCreds() {
-      localStorage.removeItem(CRED_KEY);
+      localStorage.removeItem(SAVED_KEY);
+      localStorage.removeItem(SESSION_KEY);
       document.getElementById('login-form').reset();
       setMsg('সেভ করা তথ্য মুছে ফেলা হয়েছে।', 'ok');
     }
 
-    (function loadSavedCreds() {
+    function enterPortal(displayName, skipWelcome = false) {
+      document.getElementById('welcome-title').textContent = `Welcome, ${displayName}!`;
+      document.getElementById('header-user').textContent = `Hi, ${displayName}`;
+      document.getElementById('view-login').classList.remove('active');
+      if (skipWelcome) {
+        goTo('view-home');
+      } else {
+        document.getElementById('view-welcome').classList.add('active');
+      }
+    }
+
+    // Create Account
+    document.getElementById('signup-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const user = document.getElementById('reg-user').value.trim().toLowerCase();
+      const pass = document.getElementById('reg-pass').value;
+      if (!name || !user || pass.length < 4) return setMsg('সব ঘর সঠিকভাবে পূরণ করুন।', 'err');
+
+      const users = getUsers();
+      if (users[user]) return setMsg('এই User ID দিয়ে আগে থেকেই অ্যাকাউন্ট আছে। Login করুন।', 'err');
+
+      users[user] = { name, pass };
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      localStorage.setItem(SAVED_KEY, JSON.stringify({ user, pass }));
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ user, name }));
+
+      setMsg('অ্যাকাউন্ট তৈরি ও সেভ হয়েছে!', 'ok');
+      enterPortal(name, false);
+    });
+
+    // Login
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const rawUser = document.getElementById('login-name').value.trim();
+      const key = rawUser.toLowerCase();
+      const pass = document.getElementById('login-pass').value;
+      const users = getUsers();
+
+      let displayName = rawUser;
+      if (users[key]) {
+        if (users[key].pass !== pass) return setMsg('Password ভুল হয়েছে!', 'err');
+        displayName = users[key].name;
+      } else {
+        // প্রথমবার লগইন করলে স্থানীয়ভাবে অ্যাকাউন্ট রেজিস্টার করে দেয়
+        users[key] = { name: rawUser, pass };
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      }
+
+      localStorage.setItem(SAVED_KEY, JSON.stringify({ user: rawUser, pass }));
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ user: key, name: displayName }));
+      enterPortal(displayName, false);
+    });
+
+    (function initAuth() {
       try {
-        const saved = JSON.parse(localStorage.getItem(CRED_KEY) || 'null');
-        if (saved?.name) {
-          document.getElementById('login-name').value = saved.name;
+        const saved = JSON.parse(localStorage.getItem(SAVED_KEY) || 'null');
+        if (saved?.user) {
+          document.getElementById('login-name').value = saved.user;
           document.getElementById('login-pass').value = saved.pass || '';
+        }
+        const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+        if (session?.name) {
+          enterPortal(session.name, true);
         }
       } catch {}
     })();
-
-    document.getElementById('login-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('login-name').value.trim();
-      const pass = document.getElementById('login-pass').value;
-      localStorage.setItem(CRED_KEY, JSON.stringify({ name, pass }));
-      document.getElementById('welcome-title').textContent = `Welcome, ${name}!`;
-      document.getElementById('header-user').textContent = `Hi, ${name}`;
-      document.getElementById('view-login').classList.remove('active');
-      document.getElementById('view-welcome').classList.add('active');
-    });
 
     function goTo(viewId) {
       document.getElementById('view-login').classList.remove('active');
@@ -418,9 +559,11 @@
     }
 
     function logout() {
+      localStorage.removeItem(SESSION_KEY);
       appShell.style.display = 'none';
       document.getElementById('view-welcome').classList.remove('active');
       document.getElementById('view-login').classList.add('active');
+      switchAuthTab('login');
     }
 
     async function loadHsc() {
@@ -443,7 +586,7 @@
           <h3>${i + 1}. ${b.board}</h3>
           ${(b.chips || []).length ? `<div class="chips">${b.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>` : ''}
           <ol type="a">${(b.questions || []).map(q => `<li>${q}</li>`).join('')}</ol>
-          <button class="btn-save" onclick="this.nextElementSibling.classList.toggle('show')">Show / Hide Answers</button>
+          <button type="button" class="btn-save" onclick="this.nextElementSibling.classList.toggle('show')">Show / Hide Answers</button>
           <div class="ans">${b.answers || ''}</div>
         </div>
       `).join('');
@@ -456,8 +599,16 @@
       document.getElementById('tool-' + name).style.display = 'block';
     }
 
-    function outRow(label, val) {
-      return `<div class="out-box"><span>${label}</span><strong>${val}</strong></div>`;
+    function copyVal(text, btn) {
+      navigator.clipboard?.writeText(text);
+      const old = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    }
+
+    function outCard(label, val) {
+      const safe = String(val).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      return `<div class="out-box"><div><small>${label}</small><strong>${val}</strong></div><button type="button" class="copy-btn" onclick="copyVal('${safe}', this)">Copy</button></div>`;
     }
 
     function runConvert() {
@@ -465,12 +616,12 @@
       const base = parseInt(document.getElementById('conv-base').value, 10);
       const [iStr, fStr] = raw.toUpperCase().split('.');
       const iVal = parseInt(iStr || '0', base);
-      if (isNaN(iVal)) return;
+      if (isNaN(iVal)) return (document.getElementById('conv-out').innerHTML = outCard('Error', 'সঠিক সংখ্যা লিখুন'));
       let fVal = 0;
       if (fStr) {
         for (let i = 0; i < fStr.length; i++) {
           const d = parseInt(fStr[i], base);
-          if (isNaN(d)) return;
+          if (isNaN(d)) return (document.getElementById('conv-out').innerHTML = outCard('Error', 'ভগ্নাংশ সঠিক নয়'));
           fVal += d / Math.pow(base, i + 1);
         }
       }
@@ -491,10 +642,10 @@
         return s;
       };
       document.getElementById('conv-out').innerHTML =
-        outRow('Binary', toBase(dec, 2)) +
-        outRow('Octal', toBase(dec, 8)) +
-        outRow('Decimal', Number(dec.toFixed(6))) +
-        outRow('Hex', toBase(dec, 16));
+        outCard('Binary', toBase(dec, 2)) +
+        outCard('Octal', toBase(dec, 8)) +
+        outCard('Decimal', Number(dec.toFixed(6))) +
+        outCard('Hex', toBase(dec, 16));
     }
 
     function runCalc() {
@@ -503,24 +654,40 @@
       const op = document.getElementById('calc-op').value;
       if (isNaN(a) || isNaN(b)) return;
       const res = op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b : (b !== 0 ? a / b : 'ভাগ সম্ভব নয়');
-      document.getElementById('calc-out').innerHTML = outRow('Result', res);
+      document.getElementById('calc-out').innerHTML = outCard('Result', res);
     }
 
-    function textToBin() {
-      const txt = document.getElementById('tc-in').value;
-      if (!txt) return;
-      const bytes = new TextEncoder().encode(txt);
-      const bin = Array.from(bytes).map(b => b.toString(2).padStart(8, '0')).join(' ');
-      document.getElementById('tc-out').innerHTML = outRow('Binary', bin);
+    function setTextMode(mode) {
+      textMode = mode;
+      document.getElementById('mode-enc').className = mode === 'enc' ? 'btn' : 'btn-save';
+      document.getElementById('mode-dec').className = mode === 'dec' ? 'btn' : 'btn-save';
+      document.getElementById('tc-label').textContent = mode === 'enc' ? 'বাংলা বা ইংরেজি টেক্সট লিখুন:' : 'বাইনারি কোড লিখুন (স্পেস দিয়ে):';
+      document.getElementById('tc-btn').textContent = mode === 'enc' ? 'কোডে রূপান্তর করুন' : 'টেক্সটে রূপান্তর করুন';
     }
 
-    function binToText() {
-      const parts = document.getElementById('tc-in').value.trim().split(/\s+/);
-      try {
-        const bytes = parts.map(b => parseInt(b, 2));
-        document.getElementById('tc-out').innerHTML = outRow('Text', new TextDecoder().decode(new Uint8Array(bytes)));
-      } catch {
-        document.getElementById('tc-out').innerHTML = outRow('Error', 'সঠিক বাইনারি দিন');
+    function runTextCode() {
+      const val = document.getElementById('tc-in').value.trim();
+      const out = document.getElementById('tc-out');
+      if (!val) return;
+      if (textMode === 'enc') {
+        const bytes = new TextEncoder().encode(val);
+        const bin = Array.from(bytes).map(b => b.toString(2).padStart(8, '0')).join(' ');
+        const hex = Array.from(bytes).map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+        const ascii = Array.from(val).map(c => c.charCodeAt(0)).join(' ');
+        const b64 = btoa(String.fromCharCode(...bytes));
+        out.innerHTML =
+          outCard('Binary', bin) +
+          outCard('Hex', hex) +
+          outCard('ASCII / Unicode', ascii) +
+          outCard('Base64', b64);
+      } else {
+        try {
+          const bytes = val.split(/\s+/).map(b => parseInt(b, 2));
+          const txt = new TextDecoder().decode(new Uint8Array(bytes));
+          out.innerHTML = outCard('Text', txt);
+        } catch {
+          out.innerHTML = outCard('Error', 'সঠিক বাইনারি দিন');
+        }
       }
     }
   </script>
